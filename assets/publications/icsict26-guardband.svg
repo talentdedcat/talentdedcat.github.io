@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="Design-aware guardband refinement via STA-guided selective library characterization">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fbfd"/>
+      <stop offset="100%" stop-color="#eef5fa"/>
+    </linearGradient>
+    <marker id="arr4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 Z" fill="#2e5673"/>
+    </marker>
+  </defs>
+  <rect width="640" height="400" rx="10" fill="url(#bg4)"/>
+  <rect x="24" y="22" width="592" height="356" rx="8" fill="#ffffff" stroke="#d4e2ee" stroke-width="1.5"/>
+  <rect x="24" y="22" width="592" height="34" rx="8" fill="#ebf4f9"/>
+  <text x="42" y="44" font-family="Inter, Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#1c3f5c">STA-GUIDED SELECTIVE GUARD-BAND REFINEMENT</text>
+  <text x="596" y="44" text-anchor="end" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="600" fill="#1d798b">ICSICT 2026</text>
+
+  <rect x="44" y="88" width="154" height="114" rx="7" fill="#f5f9fd" stroke="#9ebbd6" stroke-width="1.4"/>
+  <text x="121" y="112" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#1f3e5c">Static Timing Analysis</text>
+  <text x="121" y="135" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="10.2" fill="#3a5977">Near-Critical Timing Paths</text>
+  <text x="121" y="153" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="10.2" fill="#3a5977">&amp; Slew-Load Operating Bins</text>
+  <rect x="62" y="167" width="118" height="22" rx="4" fill="#e3effa"/>
+  <text x="121" y="182" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="9.8" font-weight="600" fill="#1f4d78">Arc Criticality Score</text>
+
+  <rect x="241" y="88" width="158" height="114" rx="7" fill="#edf8f8" stroke="#6db9c1" stroke-width="1.5"/>
+  <text x="320" y="112" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#14535c">Selective Re-Char</text>
+  <text x="320" y="135" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="10.2" fill="#276068">High-Precision SPICE Only</text>
+  <text x="320" y="153" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="10.2" fill="#276068">on Dominant Critical Arcs</text>
+  <rect x="261" y="167" width="118" height="22" rx="4" fill="#d8f0f2"/>
+  <text x="320" y="182" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="9.8" font-weight="600" fill="#135660">Minimal Runtime Cost</text>
+
+  <rect x="442" y="88" width="152" height="114" rx="7" fill="#fdf8ee" stroke="#dcbe78" stroke-width="1.4"/>
+  <text x="518" y="112" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#5d4515">Guardband Reduction</text>
+  <text x="518" y="135" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="10.2" fill="#6b5220">Trim Excess Margin</text>
+  <text x="518" y="153" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="10.2" fill="#6b5220">Preserve Signoff Safety</text>
+  <rect x="460" y="167" width="116" height="22" rx="4" fill="#fff2d2"/>
+  <text x="518" y="182" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="9.8" font-weight="600" fill="#5e4512">Recovered Timing Slack</text>
+
+  <line x1="198" y1="145" x2="235" y2="145" stroke="#2e5673" stroke-width="1.8" marker-end="url(#arr4)"/>
+  <line x1="399" y1="145" x2="436" y2="145" stroke="#2e5673" stroke-width="1.8" marker-end="url(#arr4)"/>
+
+  <rect x="44" y="234" width="550" height="112" rx="8" fill="#f6fafd" stroke="#b6cde2" stroke-width="1.4"/>
+  <text x="70" y="260" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#1e3d5c">Path Delay Guardband Comparison</text>
+  <text x="70" y="288" font-family="Inter, Segoe UI, sans-serif" font-size="10" fill="#526c86">Uniform Margin</text>
+  <rect x="170" y="276" width="240" height="16" rx="3" fill="#89b4d8"/>
+  <rect x="410" y="276" width="136" height="16" rx="3" fill="#e8b86b"/>
+  <text x="478" y="288" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="9.2" font-weight="600" fill="#5d4110">Pessimistic Guardband</text>
+
+  <text x="70" y="320" font-family="Inter, Segoe UI, sans-serif" font-size="10" font-weight="600" fill="#1b5670">STA-Guided</text>
+  <rect x="170" y="308" width="240" height="16" rx="3" fill="#2b7da8"/>
+  <rect x="410" y="308" width="66" height="16" rx="3" fill="#63c2c9"/>
+  <text x="515" y="320" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="9.5" font-weight="700" fill="#176a75">Slack Recovered</text>
+</svg>
