@@ -20,13 +20,14 @@ venue:
 '32nd IEEE/ACM Asia and South Pacific Design Automation Conference (ASP-DAC)',
 venueShort: 'ASP-DAC',
 doi: '',
+figure: '',
 links: [
 {
 label: 'Program',
 url: 'https://easychair.org/smart-program/ASP-DAC2027/',
 },
 ],
-topics: ['ai-eda', 'low-power'],
+topics: ['cell-dtco'],
 award: '',
 },
 {
@@ -46,13 +47,14 @@ venue:
 '32nd IEEE/ACM Asia and South Pacific Design Automation Conference (ASP-DAC)',
 venueShort: 'ASP-DAC',
 doi: '',
+figure: '',
 links: [
 {
 label: 'Program',
 url: 'https://easychair.org/smart-program/ASP-DAC2027/2027-01-25.html',
 },
 ],
-topics: ['ai-eda', 'hardware'],
+topics: ['cell-dtco'],
 award: '',
 },
 {
@@ -74,13 +76,14 @@ venue:
 '45th IEEE/ACM International Conference on Computer-Aided Design (ICCAD)',
 venueShort: 'ICCAD',
 doi: '',
+figure: '',
 links: [
 {
 label: 'Program',
 url: 'https://confcats-event-sessions.s3.us-east-1.amazonaws.com/iccad26/uploads/ICCAD_2026_Program_v18.pdf',
 },
 ],
-topics: ['ai-eda', 'low-power'],
+topics: ['ai-eda'],
 award: '',
 },
 {
@@ -97,13 +100,14 @@ venue:
 '18th IEEE International Conference on Solid-State and Integrated Circuit Technology (ICSICT)',
 venueShort: 'ICSICT',
 doi: '',
+figure: '',
 links: [
 {
 label: 'Program',
 url: 'https://www.icsict.org/ICSICT2026_Program.pdf',
 },
 ],
-topics: ['ai-eda', 'low-power'],
+topics: ['cell-dtco'],
 award: '',
 },
 {
@@ -122,13 +126,14 @@ venue:
 '18th IEEE International Conference on Solid-State and Integrated Circuit Technology (ICSICT)',
 venueShort: 'ICSICT',
 doi: '',
+figure: '',
 links: [
 {
 label: 'Program',
 url: 'https://www.icsict.org/ICSICT2026_Program.pdf',
 },
 ],
-topics: ['ai-eda', 'low-power'],
+topics: ['cell-dtco'],
 award: '',
 },
 {
@@ -153,10 +158,11 @@ venue:
 'ACM Transactions on Design Automation of Electronic Systems, 31(4), Article 74',
 venueShort: 'TODAES',
 doi: 'https://doi.org/10.1145/3747182',
+figure: 'assets/publications/zlibboost.webp',
 links: [
 { label: 'DOI', url: 'https://doi.org/10.1145/3747182' },
 ],
-topics: ['ai-eda'],
+topics: ['ai-eda', 'cell-dtco'],
 award: '',
 },
 {
@@ -177,6 +183,7 @@ authors: [
 venue: 'IEICE Electronics Express, 23(2)',
 venueShort: 'ELEX',
 doi: 'https://doi.org/10.1587/elex.22.20250120',
+figure: 'assets/publications/riscv-audio.webp',
 links: [
 {
 label: 'DOI',
@@ -202,13 +209,14 @@ venue:
 '2025 IEEE Conference of Science and Technology of Integrated Circuits (CSTIC), pp. 1-3',
 venueShort: 'CSTIC',
 doi: 'https://doi.org/10.1109/CSTIC64481.2025.11017810',
+figure: '',
 links: [
 {
 label: 'DOI',
 url: 'https://doi.org/10.1109/CSTIC64481.2025.11017810',
 },
 ],
-topics: ['hardware', 'low-power'],
+topics: ['hardware'],
 award: '',
 },
 {
@@ -232,13 +240,14 @@ venue:
 '30th Asia and South Pacific Design Automation Conference, pp. 385-391',
 venueShort: 'ASP-DAC',
 doi: 'https://doi.org/10.1145/3658617.3703638',
+figure: 'assets/publications/aspdac-library.webp',
 links: [
 {
 label: 'DOI',
 url: 'https://doi.org/10.1145/3658617.3703638',
 },
 ],
-topics: ['ai-eda'],
+topics: ['ai-eda', 'cell-dtco'],
 award: '',
 },
 {
@@ -260,6 +269,7 @@ venue:
 '43rd IEEE/ACM International Conference on Computer-Aided Design, Article 200',
 venueShort: 'ICCAD',
 doi: 'https://doi.org/10.1145/3676536.3676753',
+figure: 'assets/publications/iccad-llm.webp',
 links: [
 {
 label: 'DOI',
@@ -289,6 +299,7 @@ authors: [
 venue: 'ACM/IEEE 6th Symposium on Machine Learning for CAD',
 venueShort: 'MLCAD',
 doi: 'https://doi.org/10.1109/MLCAD62225.2024.10740256',
+figure: 'assets/publications/mlcad-subgraph.webp',
 links: [
 {
 label: 'DOI',

@@ -1,206 +1,158 @@
 (function createSiteApp(global) {
-const knownFilters = new Set(['all', 'ai-eda', 'hardware', 'low-power']);
+const knownFilters = new Set([
+'all',
+'ai-eda',
+'cell-dtco',
+'hardware',
+'low-power',
+]);
 const supportedLanguages = new Set(['en', 'zh']);
 const translations = Object.freeze({
 en: Object.freeze({
-'document.title': 'Shizhang Wang | Academic Homepage',
-'document.description': 'Shizhang Wang researches AI for EDA, processor architecture, and low-power integrated circuit optimization at Zhejiang University.',
+'document.title': 'Shizhang Wang | Academic Monograph',
+'document.description': 'Shizhang Wang researches AI for EDA, standard-cell characterization and DTCO, and energy-efficient hardware architectures at Zhejiang University.',
 'skip.main': 'Skip to main content',
 'nav.label': 'Primary navigation',
-'nav.home': 'About',
-'nav.research': 'Research',
-'nav.updates': 'Updates',
+'nav.home': 'Profile',
+'nav.news': 'Highlights',
 'nav.publications': 'Publications',
-'nav.awards': 'Awards',
+'nav.awards': 'Honors',
+'nav.education': 'Alma Mater',
 'language.label': 'Choose page language',
 'language.en': 'EN',
-'language.zh': 'CN',
-'profile.label': 'Portrait and research keywords',
+'language.zh': '中文',
+'rail.label': 'Section index',
 'profile.photoAlt': 'Portrait of Shizhang Wang',
 'profile.name': 'Shizhang Wang',
-'profile.role': 'Researcher in AI for EDA & Low-Power Hardware Systems',
-'profile.institution': 'Zhejiang University',
-'profile.location': 'Hangzhou, China',
+'profile.affiliationLine': 'Researcher in AI for EDA & Integrated Circuits · Zhejiang University, Hangzhou',
 'profile.linksLabel': 'Scholarly profiles and homepage',
-'profile.interestsLabel': 'Research interests',
-'profile.lowPower': 'Low-power design',
-'profile.hardware': 'Efficient hardware',
-'about.kicker': 'Academic Profile',
-'about.metricsLabel': 'Academic highlights',
-'about.body1': 'I study AI for EDA and low-power optimization, developing intelligent algorithms and hardware architectures across cell library characterization, design-technology co-optimization (DTCO), EDA parameter tuning, and energy-efficient processors.',
-'about.body2': 'My research has appeared at ICCAD, ASP-DAC, MLCAD, ICSICT, and CSTIC, as well as in ACM TODAES and IEICE Electronics Express. Our agile LLM accelerator framework received the Front-End Best Paper Award at ICCAD 2024.',
-'metrics.papersLabel': 'Publications',
-'metrics.awardLabel': 'Recognition',
-'metrics.awardValue': 'ICCAD ’24 Best Paper',
-'metrics.focusLabel': 'Core Focus',
-'metrics.focusValue': 'AI · EDA · Low-Power IC',
-'research.kicker': 'Core Pillars',
-'research.title': 'Research Directions',
-'research.subtitle': 'Bridging machine learning, circuit characterization, and energy-conscious silicon architecture.',
-'research.ai.title': 'AI for EDA',
-'research.ai.summary': 'Machine learning for cell characterization, Bayesian tool parameter tuning, subcircuit matching, and early DTCO bring-up.',
-'research.ai.cta': 'Filter AI for EDA papers →',
-'research.lowPower.title': 'Low-Power Optimization',
-'research.lowPower.summary': 'Energy-aware optimization, STA-guided guardband refinement, and NBTI/HCI aging-aware statistical timing signoff.',
-'research.lowPower.cta': 'Filter low-power papers →',
-'research.hardware.title': 'Efficient Hardware',
-'research.hardware.summary': 'Processor architecture optimization, agile LLM accelerators, RISC-V audio engines, and self-calibrated timing circuits.',
-'research.hardware.cta': 'Filter hardware papers →',
-'education.kicker': 'Academic Journey',
-'education.title': 'Education & Affiliation',
+'profile.linkHome': 'Homepage (talentdedcat.github.io)',
+'profile.linkGithub': 'GitHub (@talentdedcat)',
+'profile.linkOrcid': 'ORCID (0009-0005-5853-4931)',
+'profile.linkDblp': 'DBLP Bibliography',
+'profile.tooltipHome': 'Homepage',
+'profile.tooltipGithub': 'GitHub',
+'profile.tooltipOrcid': 'ORCID',
+'profile.tooltipDblp': 'DBLP',
+'about.body1': 'My research bridges machine learning and electronic design automation across the silicon design stack, spanning fast foundation-library modeling, statistical signoff under process and aging variation, automated tool-parameter exploration, and domain-specific hardware.',
+'about.body2': 'Recent work appears in ICCAD, ASP-DAC, MLCAD, ACM TODAES, and IEICE Electronics Express, with open-source and silicon-validated contributions from standard-cell characterization to agile accelerator generation.',
+'research.label': 'Research domains',
+'research.item1Title': 'AI for EDA',
+'research.item1Body': 'ML-assisted cell modeling, diversified Bayesian parameter tuning, and subcircuit matching.',
+'research.item2Title': 'Cell Library & DTCO',
+'research.item2Body': 'Open-source characterization, drive-strength enrichment, early DTCO bring-up, and aging SSTA.',
+'research.item3Title': 'Architecture & Low-Power IC',
+'research.item3Body': 'Agile LLM accelerators, low-power RISC-V audio cores, and self-calibrated timing circuits.',
+'updates.title': 'Recent Highlights',
+'updates.2027Jan': 'Two papers on standard-cell drive-strength enrichment and DTCO early digital bring-up accepted to ASP-DAC 2027.',
+'updates.2026Nov': 'Macro-parameter identification and diversified Bayesian optimization paper appears at ICCAD 2026.',
+'updates.2026Oct': 'Two papers on STA-guided library characterization and NBTI/HCI aging statistical signoff appear at ICSICT 2026.',
+'updates.2026May': 'ZlibBoost open-source standard-cell characterization framework published in ACM TODAES.',
+'updates.2024Oct': 'Agile LLM accelerator paper honored with the ICCAD 2024 Best Paper Award (Front-End).',
+'publications.title': 'Publications',
+'publications.filterLabel': 'Filter publications by topic',
+'publications.all': 'All (11)',
+'publications.ai': 'AI for EDA (5)',
+'publications.cellDtco': 'Cell Library & DTCO (6)',
+'publications.hardware': 'Architecture & Circuits (3)',
+'publications.lowPower': 'Low-Power Design (2)',
+'publications.forthcoming': 'Accepted',
+'publications.invited': 'Invited Paper',
+'publications.bestPaper': '★ ICCAD Best Paper Award',
+'publications.zlibboostAlt': 'Figure 2 from ZlibBoost: overview of the standard-cell characterization framework',
+'publications.riscvAlt': 'Figure 2 from ELEX: optimized RISC-V processor architecture for audio noise suppression',
+'publications.aspdacAlt': 'Figure 1 from ASP-DAC 2025: machine-learning-assisted standard-cell library characterization framework',
+'publications.iccadAlt': 'Figure 8 from ICCAD 2024: agile LLM accelerator and SoC design flow',
+'publications.mlcadAlt': 'Figure 2 from MLCAD 2024: fast subcircuit identification and subgraph matching framework',
+'awards.title': 'Honors & Awards',
+'awards.name': 'ACM/IEEE William J. McCalla ICCAD Best Paper Award',
+'awards.category': 'Front-End category, 43rd IEEE/ACM International Conference on Computer-Aided Design',
+'awards.program': '[Official Program]',
+'education.title': 'Alma Mater & Affiliation',
 'education.zjuAlt': 'Zhejiang University emblem',
 'education.zjuName': 'Zhejiang University',
-'education.zjuField': 'AI for EDA and efficient hardware systems',
-'education.zjuMeta': 'Current affiliation · Hangzhou, China',
+'education.zjuField': 'AI for EDA, standard-cell characterization & efficient hardware',
+'education.zjuMeta': 'CURRENT · HANGZHOU',
 'education.hbutAlt': 'Hubei University of Technology emblem',
 'education.hbutName': 'Hubei University of Technology',
 'education.hbutField': 'Integrated Circuit Design and Integrated Systems',
-'education.hbutMeta': 'Undergraduate study · Wuhan, China',
-'awards.kicker': 'Distinction',
-'awards.title': 'Honors & Awards',
-'awards.name': 'William J. McCalla ICCAD Best Paper Award',
-'awards.category': 'Front-End category, 43rd IEEE/ACM International Conference on Computer-Aided Design',
-'awards.program': 'Official program',
-'updates.kicker': 'Chronicle',
-'updates.title': 'Recent Updates',
-'updates.jan': 'Jan',
-'updates.mar': 'Mar',
-'updates.may': 'May',
-'updates.sep': 'Sep',
-'updates.oct': 'Oct',
-'updates.nov': 'Nov',
-'updates.2027Jan': 'Two papers on standard-cell drive-strength enrichment and DTCO early digital bring-up accepted to ASP-DAC 2027.',
-'updates.2026Nov': 'Our macro-parameter identification and diversified Bayesian optimization work appears at ICCAD 2026.',
-'updates.2026Oct': 'Two papers on STA-guided library characterization and NBTI/HCI aging signoff appear at ICSICT 2026.',
-'updates.2026May': 'ZlibBoost open-source cell characterization framework appears in ACM TODAES.',
-'updates.2026Jan': 'Our RISC-V audio noise-suppression processor appears in IEICE Electronics Express.',
-'updates.2025Mar': 'Self-calibrated multi-level digital-to-time converter paper appears at IEEE CSTIC 2025.',
-'updates.2025Jan': 'Invited paper on ML-assisted standard-cell characterization appears at ASP-DAC 2025.',
-'updates.2024Oct': 'Our agile LLM accelerator paper receives the ICCAD Front-End Best Paper Award.',
-'updates.2024Sep': 'Subcircuit identification framework appears at ACM/IEEE MLCAD 2024.',
-'publications.kicker': 'Reverse chronological',
-'publications.title': 'Selected Publications',
-'publications.filterLabel': 'Filter publications',
-'publications.all': 'All',
-'publications.ai': 'AI for EDA',
-'publications.hardware': 'Hardware',
-'publications.lowPower': 'Low power',
-'publications.forthcoming': 'Accepted',
-'publications.invited': 'Invited',
-'publications.bestPaper': 'Best Paper',
-'publications.aspdac27DriveAlt': 'Design-guided standard-cell drive-strength enrichment and same-die SoC validation workflow',
-'publications.aspdac27DtcoAlt': 'DTCO-oriented early digital bring-up framework under incomplete PDK and cell assets',
-'publications.iccad26BoAlt': 'Macro-parameter identification and diversified Bayesian optimization framework',
-'publications.icsict26GuardbandAlt': 'Design-aware guardband refinement via STA-guided selective library characterization',
-'publications.icsict26AgingAlt': 'Liberty-compatible aging variation modeling flow for NBTI and HCI statistical timing signoff',
-'publications.zlibboostAlt': 'ZlibBoost standard-cell characterization framework architecture',
-'publications.riscvAlt': 'Optimized RISC-V processor architecture for audio noise suppression',
-'publications.cstic25DtcAlt': 'Self-calibrated digital-to-time converter architecture using multi-level tunable delay cells',
-'publications.aspdacAlt': 'Machine-learning-assisted standard-cell library characterization framework',
-'publications.iccadAlt': 'Agile LLM accelerator and system-on-chip design flow',
-'publications.mlcadAlt': 'Fast subcircuit identification and subgraph matching framework',
-'footer.copyright': '© 2026 Shizhang Wang',
-'footer.focus': 'AI for EDA · Low-power optimization · Efficient hardware',
+'education.hbutMeta': 'B.ENG. · WUHAN',
+'lightbox.close': 'Close [ESC]',
+'footer.copyright': '© 2026 Shizhang Wang · Zhejiang University',
+'footer.backToTop': 'Back to top ↑',
 }),
 zh: Object.freeze({
 'document.title': '王诗章 | 学术主页',
-'document.description': '王诗章在浙江大学从事 AI for EDA、处理器架构与低功耗集成电路优化研究。',
+'document.description': '王诗章在浙江大学从事 AI for EDA、标准单元表征与 DTCO，以及高能效处理器与加速器架构研究。',
 'skip.main': '跳至主要内容',
 'nav.label': '主导航',
-'nav.home': '关于',
-'nav.research': '研究方向',
-'nav.updates': '动态',
-'nav.publications': '代表论文',
+'nav.home': '简介',
+'nav.news': '近况',
+'nav.publications': '论著',
 'nav.awards': '荣誉',
+'nav.education': '履历',
 'language.label': '选择页面语言',
 'language.en': 'EN',
 'language.zh': '中文',
-'profile.label': '个人照片与研究关键词',
+'rail.label': '章节索引',
 'profile.photoAlt': '王诗章个人照片',
 'profile.name': '王诗章',
-'profile.role': 'AI for EDA 与低功耗硬件系统研究者',
-'profile.institution': '浙江大学',
-'profile.location': '中国杭州',
+'profile.affiliationLine': 'AI for EDA 与集成电路设计研究 · 浙江大学（杭州）',
 'profile.linksLabel': '个人主页与学术档案',
-'profile.interestsLabel': '研究方向',
-'profile.lowPower': '低功耗设计',
-'profile.hardware': '高效硬件',
-'about.kicker': '学术主页',
-'about.metricsLabel': '学术概览',
-'about.body1': '我专注于 AI for EDA 与低功耗优化研究，围绕标准单元库表征、设计-工艺协同优化（DTCO）、EDA 工具参数自动调优与高能效处理器架构开展算法与硬件协同探索。',
-'about.body2': '相关研究成果发表于 ICCAD、ASP-DAC、MLCAD、ICSICT、CSTIC 以及 ACM TODAES、IEICE Electronics Express。敏捷 LLM 加速器开发框架获 ICCAD 2024 前端最佳论文奖（Front-End Best Paper Award）。',
-'metrics.papersLabel': '发表论文',
-'metrics.awardLabel': '重要荣誉',
-'metrics.awardValue': 'ICCAD ’24 最佳论文',
-'metrics.focusLabel': '核心领域',
-'metrics.focusValue': 'AI · EDA · 低功耗芯片',
-'research.kicker': '核心课题',
-'research.title': '研究方向',
-'research.subtitle': '贯通机器学习建模、器件与单元库表征，以及高能效硅基架构设计。',
-'research.ai.title': 'AI for EDA',
-'research.ai.summary': '面向标准单元表征的机器学习建模、多样化贝叶斯工具参数调优、子图匹配与早期 DTCO 启动流程。',
-'research.ai.cta': '筛选 AI for EDA 论文 →',
-'research.lowPower.title': '低功耗优化',
-'research.lowPower.summary': '兼顾时序与可靠性的能效优化、STA 引导的时序裕量精化及 NBTI/HCI 老化统计时序签核。',
-'research.lowPower.cta': '筛选低功耗方向论文 →',
-'research.hardware.title': '高效硬件',
-'research.hardware.summary': '处理器微架构优化、敏捷大语言模型加速器、RISC-V 音频降噪处理器与自校准高精度时序电路。',
-'research.hardware.cta': '筛选硬件架构论文 →',
-'education.kicker': '学术履历',
-'education.title': '教育经历与工作单位',
+'profile.linkHome': '个人主页 (talentdedcat.github.io)',
+'profile.linkGithub': 'GitHub (@talentdedcat)',
+'profile.linkOrcid': 'ORCID (0009-0005-5853-4931)',
+'profile.linkDblp': 'DBLP 论文索引',
+'profile.tooltipHome': '个人主页',
+'profile.tooltipGithub': 'GitHub',
+'profile.tooltipOrcid': 'ORCID',
+'profile.tooltipDblp': 'DBLP',
+'about.body1': '聚焦机器学习与电子设计自动化（EDA）在芯片设计全栈中的深度融合，涵盖基础单元库快速建模、工艺与老化变异下的统计静态时序签核、设计工具参数自动探索，以及专用高能效硬件架构。',
+'about.body2': '相关工作发表于 ICCAD、ASP-DAC、MLCAD、ACM TODAES 与 IEICE Electronics Express 等国际会议与期刊，致力于推进从开源标准单元表征到敏捷加速器生成的软硬件协同方法。',
+'research.label': '研究方向概览',
+'research.item1Title': 'AI for EDA',
+'research.item1Body': '标准单元机器学习建模、多样化贝叶斯工具参数调优与子电路图匹配识别。',
+'research.item2Title': '单元库、DTCO 与签核',
+'research.item2Body': '开源表征框架、驱动强度增强、不完整 PDK 早期 DTCO 启动及 NBTI/HCI 老化统计签核。',
+'research.item3Title': '架构、电路与低功耗 IC',
+'research.item3Body': '敏捷 LLM 硬件加速器、低功耗 RISC-V 音频降噪核心与自校准数字时间转换器。',
+'updates.title': '近期动态',
+'updates.2027Jan': '两篇关于标准单元驱动强度增强与不完整 PDK 下早期 DTCO 数字设计启动的论文被 ASP-DAC 2027 录用。',
+'updates.2026Nov': '面向 EDA 参数调优的宏参数识别与多样化贝叶斯优化论文发表于 ICCAD 2026。',
+'updates.2026Oct': '两篇关于 STA 引导选择性库表征与 NBTI/HCI 老化统计时序签核的论文发表于 ICSICT 2026。',
+'updates.2026May': 'ZlibBoost 开源标准单元表征框架发表于 ACM TODAES。',
+'updates.2024Oct': '敏捷 LLM 加速器论文获 ICCAD 2024 前端最佳论文奖（Best Paper Award）。',
+'publications.title': '发表论著',
+'publications.filterLabel': '按研究主题筛选论文',
+'publications.all': '全部 (11)',
+'publications.ai': 'AI for EDA (5)',
+'publications.cellDtco': '单元库与 DTCO (6)',
+'publications.hardware': '架构与电路 (3)',
+'publications.lowPower': '低功耗设计 (2)',
+'publications.forthcoming': '已录用',
+'publications.invited': '邀请论文',
+'publications.bestPaper': '★ ICCAD 最佳论文奖',
+'publications.zlibboostAlt': 'ZlibBoost 论文原图（Figure 2）：标准单元表征框架总体架构',
+'publications.riscvAlt': 'ELEX 论文原图（Figure 2）：面向音频降噪优化的 RISC-V 处理器架构',
+'publications.aspdacAlt': 'ASP-DAC 2025 论文原图（Figure 1）：机器学习辅助标准单元库表征框架',
+'publications.iccadAlt': 'ICCAD 2024 论文原图（Figure 8）：敏捷 LLM 加速器与 SoC 设计流程',
+'publications.mlcadAlt': 'MLCAD 2024 论文原图（Figure 2）：快速子电路识别与子图匹配框架',
+'awards.title': '荣誉与奖励',
+'awards.name': 'ACM/IEEE William J. McCalla ICCAD 最佳论文奖',
+'awards.category': 'Front-End 类别，第 43 届 IEEE/ACM 国际计算机辅助设计会议',
+'awards.program': '[官方日程]',
+'education.title': '教育与工作履历',
 'education.zjuAlt': '浙江大学校徽',
 'education.zjuName': '浙江大学',
-'education.zjuField': 'AI for EDA 与高效硬件系统',
-'education.zjuMeta': '当前所在单位 · 中国杭州',
+'education.zjuField': 'AI for EDA、标准单元库表征与高能效硬件系统',
+'education.zjuMeta': '当前单位 · 杭州',
 'education.hbutAlt': '湖北工业大学校徽',
 'education.hbutName': '湖北工业大学',
 'education.hbutField': '集成电路设计与集成系统',
-'education.hbutMeta': '本科 · 中国武汉',
-'awards.kicker': '学术荣誉',
-'awards.title': '荣誉与奖励',
-'awards.name': 'William J. McCalla ICCAD 最佳论文奖',
-'awards.category': 'Front-End 类别，第 43 届 IEEE/ACM 国际计算机辅助设计会议',
-'awards.program': '官方会议日程',
-'updates.kicker': '时间轴',
-'updates.title': '近期动态',
-'updates.jan': '1月',
-'updates.mar': '3月',
-'updates.may': '5月',
-'updates.sep': '9月',
-'updates.oct': '10月',
-'updates.nov': '11月',
-'updates.2027Jan': '两篇关于标准单元驱动强度增强与不完整 PDK 下早期 DTCO 启动的论文被 ASP-DAC 2027 录用。',
-'updates.2026Nov': 'EDA 宏参数识别与多样化贝叶斯优化论文发表于 ICCAD 2026。',
-'updates.2026Oct': '两篇关于 STA 引导选择性单元库表征与 NBTI/HCI 老化统计时序签核的论文发表于 ICSICT 2026。',
-'updates.2026May': 'ZlibBoost 开源标准单元表征框架发表于 ACM TODAES。',
-'updates.2026Jan': '面向音频降噪的高能效 RISC-V 微处理器架构发表于 IEICE Electronics Express。',
-'updates.2025Mar': '自校准多级可调延迟单元数字时间转换器（DTC）研究发表于 IEEE CSTIC 2025。',
-'updates.2025Jan': '机器学习辅助标准单元库表征邀请论文发表于 ASP-DAC 2025。',
-'updates.2024Oct': '敏捷 LLM 加速器开发框架获 ICCAD 2024 前端最佳论文奖。',
-'updates.2024Sep': '快速子电路识别与子图匹配框架发表于 ACM/IEEE MLCAD 2024。',
-'publications.kicker': '按时间倒序排列',
-'publications.title': '代表性论文',
-'publications.filterLabel': '按主题筛选论文',
-'publications.all': '全部',
-'publications.ai': 'AI for EDA',
-'publications.hardware': '硬件架构',
-'publications.lowPower': '低功耗',
-'publications.forthcoming': '已录用',
-'publications.invited': '邀请论文',
-'publications.bestPaper': '最佳论文',
-'publications.aspdac27DriveAlt': '设计引导的标准单元驱动强度增强与同晶粒 SoC 验证流程图',
-'publications.aspdac27DtcoAlt': '不完整 PDK 与单元库下面向 DTCO 的早期数字设计启动框架图',
-'publications.iccad26BoAlt': '面向 EDA 参数调优的宏参数识别与多样化贝叶斯优化框架图',
-'publications.icsict26GuardbandAlt': '基于 STA 引导选择性库表征的时序裕量精化流程图',
-'publications.icsict26AgingAlt': '兼容 Liberty 的 NBTI/HCI 老化统计时序签核建模流程图',
-'publications.zlibboostAlt': 'ZlibBoost 标准单元表征框架架构图',
-'publications.riscvAlt': '面向音频降噪优化的 RISC-V 处理器架构图',
-'publications.cstic25DtcAlt': '基于多级可调延迟单元的自校准数字时间转换器架构图',
-'publications.aspdacAlt': '机器学习辅助标准单元库表征框架图',
-'publications.iccadAlt': '敏捷 LLM 加速器及片上系统设计流程图',
-'publications.mlcadAlt': '快速子电路识别与子图匹配框架图',
-'footer.copyright': '© 2026 王诗章',
-'footer.focus': 'AI for EDA · 低功耗优化 · 高效硬件',
+'education.hbutMeta': '工学学士 · 武汉',
+'lightbox.close': '关闭 [ESC]',
+'footer.copyright': '© 2026 王诗章 · 浙江大学',
+'footer.backToTop': '返回顶部 ↑',
 }),
 });
 const languageStorageKey = 'site-language';
@@ -254,6 +206,12 @@ element.setAttribute(
 getTranslation(selected, element.dataset.i18nAriaLabel),
 );
 }
+for (const element of document.querySelectorAll('[data-i18n-tooltip]')) {
+element.setAttribute(
+'data-tooltip',
+getTranslation(selected, element.dataset.i18nTooltip),
+);
+}
 for (const button of document.querySelectorAll(
 '.language-switch [data-language]',
 )) {
@@ -271,7 +229,7 @@ selected,
 }
 return selected;
 }
-function setUpLanguage(document, storage) {
+function setUpLanguage(document, storage, onLanguageChange) {
 let selected = applyLanguage(document, getStoredLanguage(storage));
 for (const button of document.querySelectorAll(
 '.language-switch [data-language]',
@@ -279,6 +237,7 @@ for (const button of document.querySelectorAll(
 button.addEventListener('click', () => {
 selected = applyLanguage(document, button.dataset.language);
 storeLanguage(storage, selected);
+if (typeof onLanguageChange === 'function') onLanguageChange();
 });
 }
 }
@@ -308,10 +267,10 @@ Number.isInteger(year),
 )
 );
 }
-function setUpFilters(document, records) {
+function setUpFilters(document, records, onLayoutChange, pinSection) {
 const buttons = [...document.querySelectorAll('[data-filter]')];
+const ledgerTriggers = [...document.querySelectorAll('[data-jump-filter]')];
 const articles = [...document.querySelectorAll('[data-publication-id]')];
-const jumpButtons = [...document.querySelectorAll('[data-jump-filter]')];
 const count = document.querySelector('.result-count');
 if (buttons.length === 0 || articles.length === 0 || !count) return;
 const applyFilter = (filter) => {
@@ -332,109 +291,183 @@ count.textContent = formatPublicationCount(
 visibleIds.size,
 document.documentElement.dataset.language,
 );
+if (typeof onLayoutChange === 'function') onLayoutChange();
 };
 for (const button of buttons) {
 button.addEventListener('click', () => applyFilter(button.dataset.filter));
 }
 const publicationsSection = document.getElementById('publications');
-for (const jump of jumpButtons) {
-jump.addEventListener('click', () => {
-applyFilter(jump.dataset.jumpFilter);
+for (const trigger of ledgerTriggers) {
+trigger.addEventListener('click', () => {
+if (typeof pinSection === 'function') pinSection('publications');
+applyFilter(trigger.dataset.jumpFilter);
 publicationsSection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
 }
 }
-function setUpActiveNavigation(document) {
-if (typeof global.IntersectionObserver !== 'function') return;
-const links = [...document.querySelectorAll('.nav-links a[href^="#"]')];
-const linkById = new Map(
-links.map((link) => [link.getAttribute('href').slice(1), link]),
-);
-const sections = [...linkById.keys()]
-.map((id) => document.getElementById(id))
-.filter(Boolean);
+function setUpFigureLightbox(document) {
+const dialog = document.getElementById('figure-lightbox');
+if (!dialog || typeof dialog.showModal !== 'function') return;
+const previewImg = dialog.querySelector('img');
+const captionText = dialog.querySelector('.lightbox-title');
+const closeBtn = dialog.querySelector('.lightbox-close');
+if (!previewImg || !captionText || !closeBtn) return;
+const openFigure = (figure) => {
+const img = figure.querySelector('img');
+if (!img) return;
+previewImg.src = img.src;
+previewImg.alt = img.alt;
+captionText.textContent = img.alt;
+dialog.showModal();
+};
+for (const figure of document.querySelectorAll('.publication-figure')) {
+figure.addEventListener('click', () => openFigure(figure));
+figure.addEventListener('keydown', (event) => {
+if (event.key === 'Enter' || event.key === ' ') {
+event.preventDefault();
+openFigure(figure);
+}
+});
+}
+closeBtn.addEventListener('click', () => dialog.close());
+dialog.addEventListener('click', (event) => {
+if (event.target === dialog) dialog.close();
+});
+}
+function setUpNavigationAndProgress(document) {
+const topNavLinks = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+const railLinks = [...document.querySelectorAll('.rail-index a[href^="#"]')];
+const allNavLinks = [...topNavLinks, ...railLinks];
+const sectionIds = [];
+for (const link of railLinks.length > 0 ? railLinks : topNavLinks) {
+const id = link.getAttribute('href').slice(1);
+if (id && !sectionIds.includes(id) && document.getElementById(id)) {
+sectionIds.push(id);
+}
+}
+const sections = sectionIds.map((id) => document.getElementById(id));
+const railList = document.querySelector('.rail-index');
+const railItems = railLinks.map((link) => link.closest('li') || link);
+let pinnedId = null;
+let pinnedUntilMs = 0;
+let lastSettledScrollY = 0;
+const updateNavigationState = () => {
 if (sections.length === 0) return;
-const observer = new global.IntersectionObserver(
-(entries) => {
-const visible = entries
-.filter(({ isIntersecting }) => isIntersecting)
-.sort((left, right) => right.intersectionRatio - left.intersectionRatio)[0];
-if (!visible) return;
-for (const link of links) link.removeAttribute('aria-current');
-linkById.get(visible.target.id)?.setAttribute('aria-current', 'location');
-},
-{ rootMargin: '-18% 0px -64% 0px', threshold: [0.12, 0.35] },
+const viewportH = Math.max(320, global.innerHeight || 800);
+const scrollY = Math.max(0, global.scrollY || 0);
+const docHeight = Math.max(
+viewportH,
+document.documentElement.scrollHeight || viewportH,
 );
-for (const section of sections) observer.observe(section);
+const maxScroll = Math.max(0, docHeight - viewportH);
+const nowMs = typeof performance !== 'undefined' ? performance.now() : Date.now();
+if (pinnedId && nowMs >= pinnedUntilMs && Math.abs(scrollY - lastSettledScrollY) > 14) {
+pinnedId = null;
 }
-function injectWaveDrop(grid, cols, rows, gx, gy, radius, strength) {
-const cx = Math.round(gx);
-const cy = Math.round(gy);
-const r = Math.max(1, Math.round(radius));
-const rSq = r * r;
-const minY = Math.max(1, cy - r);
-const maxY = Math.min(rows - 2, cy + r);
-const minX = Math.max(1, cx - r);
-const maxX = Math.min(cols - 2, cx + r);
-for (let y = minY; y <= maxY; y += 1) {
-const dy = y - cy;
-for (let x = minX; x <= maxX; x += 1) {
-const dx = x - cx;
-const distSq = dx * dx + dy * dy;
-if (distSq <= rSq) {
-const falloff = Math.cos((Math.sqrt(distSq) / r) * (Math.PI * 0.5));
-const idx = y * cols + x;
-grid[idx] = Math.max(-180, Math.min(180, grid[idx] + strength * falloff));
-}
-}
-}
-}
-function stepWaveGrid(current, previous, cols, rows, damping = 0.968) {
-let totalEnergy = 0;
-for (let y = 1; y < rows - 1; y += 1) {
-const rowOffset = y * cols;
-for (let x = 1; x < cols - 1; x += 1) {
-const idx = rowOffset + x;
-const nextVal =
-((current[idx - 1] +
-current[idx + 1] +
-current[idx - cols] +
-current[idx + cols]) *
-0.5 -
-previous[idx]) *
-damping;
-previous[idx] = nextVal;
-totalEnergy += Math.abs(nextVal);
-}
-}
-return totalEnergy;
-}
-function advectWaveGrid(grid, scratch, cols, rows, shiftY) {
-const clamped = Math.max(-3, Math.min(3, Math.trunc(shiftY)));
-if (clamped === 0) return;
-scratch.set(grid);
-for (let y = 1; y < rows - 1; y += 1) {
-const srcY = Math.max(1, Math.min(rows - 2, y + clamped));
-const dstRow = y * cols;
-const srcRow = srcY * cols;
-for (let x = 1; x < cols - 1; x += 1) {
-grid[dstRow + x] = scratch[srcRow + x] * 0.985;
+let activeIdx = 0;
+if (pinnedId) {
+const idx = sectionIds.indexOf(pinnedId);
+if (idx !== -1) activeIdx = idx;
+if (nowMs < pinnedUntilMs) lastSettledScrollY = scrollY;
+} else if (maxScroll <= 4 || scrollY <= 6) {
+activeIdx = 0;
+} else if (scrollY >= maxScroll - 8) {
+activeIdx = sections.length - 1;
+} else {
+const tops = sections.map((sec) => sec.getBoundingClientRect().top + scrollY);
+const scrollRatio = scrollY / maxScroll;
+const tailSweep = Math.max(0, (scrollRatio - 0.72) / 0.28);
+const probeY = scrollY + 74 + viewportH * (0.18 + tailSweep * 0.56);
+for (let i = 0; i < tops.length; i += 1) {
+if (probeY >= tops[i]) {
+activeIdx = i;
+} else {
+break;
 }
 }
 }
-function setUpCardCaustics(document) {
-const cards = [...document.querySelectorAll('.surface-card')];
-if (cards.length === 0) return;
-for (const card of cards) {
-card.addEventListener('pointermove', (event) => {
-const rect = card.getBoundingClientRect();
-if (rect.width <= 0 || rect.height <= 0) return;
-const pctX = ((event.clientX - rect.left) / rect.width) * 100;
-const pctY = ((event.clientY - rect.top) / rect.height) * 100;
-card.style.setProperty('--spot-x', `${pctX.toFixed(1)}%`);
-card.style.setProperty('--spot-y', `${pctY.toFixed(1)}%`);
-}, { passive: true });
+const activeId = sectionIds[activeIdx];
+for (const link of allNavLinks) {
+if (link.getAttribute('href') === `#${activeId}`) {
+link.setAttribute('aria-current', 'location');
+} else {
+link.removeAttribute('aria-current');
 }
+}
+if (railList && railItems.length === sections.length) {
+const activeItem = railItems[activeIdx];
+const centerY = activeItem
+? activeItem.offsetTop + activeItem.offsetHeight * 0.5
+: 16;
+railList.style.setProperty('--rail-fill', `${centerY.toFixed(1)}px`);
+railList.style.setProperty('--rail-dot-y', `${centerY.toFixed(1)}px`);
+}
+};
+const pinSection = (id) => {
+if (!sectionIds.includes(id)) return;
+const nowMs = typeof performance !== 'undefined' ? performance.now() : Date.now();
+pinnedId = id;
+pinnedUntilMs = nowMs + 950;
+lastSettledScrollY = global.scrollY || 0;
+updateNavigationState();
+};
+const releasePin = () => {
+if (pinnedId) {
+pinnedId = null;
+updateNavigationState();
+}
+};
+for (const anchor of document.querySelectorAll('a[href^="#"]')) {
+anchor.addEventListener('click', () => {
+const rawId = anchor.getAttribute('href').slice(1);
+const targetId = rawId === 'main-content' ? 'about' : rawId;
+pinSection(targetId);
+});
+}
+global.addEventListener('wheel', releasePin, { passive: true });
+global.addEventListener('touchmove', releasePin, { passive: true });
+global.addEventListener('keydown', (event) => {
+if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) {
+releasePin();
+}
+});
+global.addEventListener('scroll', updateNavigationState, { passive: true });
+global.addEventListener('resize', updateNavigationState, { passive: true });
+updateNavigationState();
+const revealItems = [...document.querySelectorAll('.reveal-block')];
+if (typeof global.IntersectionObserver === 'function' && revealItems.length > 0) {
+const revealObserver = new global.IntersectionObserver(
+(entries) => {
+for (const entry of entries) {
+if (entry.isIntersecting) {
+entry.target.classList.add('is-visible');
+revealObserver.unobserve(entry.target);
+}
+}
+},
+{ rootMargin: '0px 0px -6% 0px', threshold: 0.05 },
+);
+for (const item of revealItems) revealObserver.observe(item);
+} else {
+for (const item of revealItems) item.classList.add('is-visible');
+}
+return { pinSection, updateNavigationState };
+}
+function computeSwellEnvelope(progress) {
+if (progress <= 0 || progress >= 1) return 0;
+const fadeIn = progress < 0.24
+? 0.5 - 0.5 * Math.cos((progress / 0.24) * Math.PI)
+: 1;
+const fadeOut = Math.pow(1 - progress, 1.9);
+return fadeIn * fadeOut;
+}
+function smoothViscousFlow(currentFlow, targetFlow, ease = 0.04, decay = 0.962) {
+const nextTarget = targetFlow * decay;
+const nextCurrent = currentFlow + (nextTarget - currentFlow) * ease;
+return {
+current: Math.abs(nextCurrent) < 0.004 ? 0 : nextCurrent,
+target: Math.abs(nextTarget) < 0.004 ? 0 : nextTarget,
+};
 }
 function setUpWaterEffects(document) {
 const canvas = document.getElementById('water-canvas');
@@ -445,301 +478,334 @@ global.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (reducedMotion) return;
 const ctx = canvas.getContext('2d');
 if (!ctx) return;
-const cellSize = 8;
 let width = 0;
 let height = 0;
 let dpr = 1;
-let cols = 0;
-let rows = 0;
-let gridA = new Float32Array(0);
-let gridB = new Float32Array(0);
-let scratch = new Float32Array(0);
-let offscreen = null;
-let offCtx = null;
-let imageData = null;
-const clickRipples = [];
-const trailNodes = [];
-const streamParticles = [];
-let scrollFlow = 0;
-let scrollCarry = 0;
+const swells = [];
+const ribbonPoints = [];
+const waterMotes = [];
+let pointerGoal = null;
+let pointerSmooth = null;
+let lastWakeStamp = 0;
+let flowTarget = 0;
+let flowCurrent = 0;
+let flowPhase = 0;
+let flowOffset = 0;
 let lastScrollY = global.scrollY || 0;
-let lastPointer = null;
 let rafId = 0;
-let phase = 0;
-function rebuildBuffers() {
+let lastFrameMs = 0;
+function resizeCanvas() {
 width = Math.max(320, global.innerWidth || 1024);
 height = Math.max(320, global.innerHeight || 768);
 dpr = Math.min(global.devicePixelRatio || 1, 2);
 canvas.width = Math.round(width * dpr);
 canvas.height = Math.round(height * dpr);
 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-cols = Math.max(40, Math.ceil(width / cellSize));
-rows = Math.max(30, Math.ceil(height / cellSize));
-gridA = new Float32Array(cols * rows);
-gridB = new Float32Array(cols * rows);
-scratch = new Float32Array(cols * rows);
-if (typeof document.createElement === 'function') {
-offscreen = document.createElement('canvas');
-offscreen.width = cols;
-offscreen.height = rows;
-offCtx = offscreen.getContext('2d');
-imageData = offCtx ? offCtx.createImageData(cols, rows) : null;
-}
-streamParticles.length = 0;
-const count = Math.min(34, Math.max(16, Math.round(width / 48)));
-for (let i = 0; i < count; i += 1) {
-streamParticles.push({
+waterMotes.length = 0;
+const moteCount = Math.min(22, Math.max(10, Math.round(width / 72)));
+for (let i = 0; i < moteCount; i += 1) {
+waterMotes.push({
 x: Math.random() * width,
 y: Math.random() * height,
-len: 28 + Math.random() * 64,
-drift: (Math.random() - 0.5) * 0.45,
-alpha: 0.08 + Math.random() * 0.14,
-sway: Math.random() * Math.PI * 2,
+r: 18 + Math.random() * 34,
+seed: Math.random() * Math.PI * 2,
+alpha: 0.035 + Math.random() * 0.045,
 });
 }
 }
-function scheduleFrame() {
+function wakeLoop() {
 if (!rafId && !document.hidden) {
-rafId = global.requestAnimationFrame(renderFrame);
+lastFrameMs = 0;
+rafId = global.requestAnimationFrame(stepWater);
 }
 }
-function renderHeightfieldCaustics() {
-if (!offCtx || !imageData) return;
-const data = imageData.data;
-for (let y = 1; y < rows - 1; y += 1) {
-const rowOffset = y * cols;
-for (let x = 1; x < cols - 1; x += 1) {
-const idx = rowOffset + x;
-const dx = gridA[idx + 1] - gridA[idx - 1];
-const dy = gridA[idx + cols] - gridA[idx - cols];
-const slope = Math.abs(dx) + Math.abs(dy);
-const p = idx * 4;
-if (slope < 0.18) {
-data[p + 3] = 0;
-continue;
+function spawnSwell(x, y, options) {
+if (swells.length >= 28) swells.shift();
+swells.push({
+x,
+y,
+minR: options.minR,
+maxR: options.maxR,
+duration: options.duration,
+delay: options.delay || 0,
+elapsed: 0,
+peakAlpha: options.peakAlpha,
+bandRatio: options.bandRatio,
+});
 }
-const highlight = Math.max(0, dx * 0.65 + dy * 0.75);
-const trough = Math.max(0, -dx * 0.5 - dy * 0.6);
-data[p] = Math.min(255, Math.round(145 + highlight * 4.4 - trough * 1.4));
-data[p + 1] = Math.min(255, Math.round(212 + highlight * 2.4 - trough * 0.6));
-data[p + 2] = Math.min(255, Math.round(238 + highlight * 1.3));
-data[p + 3] = Math.min(115, Math.round(slope * 3.1 + highlight * 2.2));
+function updateAndDrawPointerRibbon(nowMs, dtMs) {
+for (let i = ribbonPoints.length - 1; i >= 0; i -= 1) {
+ribbonPoints[i].age += dtMs;
+if (ribbonPoints[i].age > 1550) {
+ribbonPoints.splice(i, 1);
 }
 }
-offCtx.putImageData(imageData, 0, 0);
-ctx.save();
-ctx.imageSmoothingEnabled = true;
-ctx.drawImage(offscreen, 0, 0, width, height);
-ctx.restore();
+if (pointerGoal) {
+if (!pointerSmooth) {
+pointerSmooth = { x: pointerGoal.x, y: pointerGoal.y };
+} else {
+const dx = pointerGoal.x - pointerSmooth.x;
+const dy = pointerGoal.y - pointerSmooth.y;
+const dist = Math.hypot(dx, dy);
+pointerSmooth.x += dx * 0.068;
+pointerSmooth.y += dy * 0.068;
+if (dist > 2.2) {
+const lastPt = ribbonPoints[ribbonPoints.length - 1];
+if (!lastPt || Math.hypot(pointerSmooth.x - lastPt.x, pointerSmooth.y - lastPt.y) > 5) {
+ribbonPoints.push({ x: pointerSmooth.x, y: pointerSmooth.y, age: 0 });
 }
-function renderScrollStreamlines() {
-const absFlow = Math.abs(scrollFlow);
-if (absFlow < 0.18) return;
-const intensity = Math.min(1, absFlow / 26);
-const dir = scrollFlow >= 0 ? -1 : 1;
+}
+if (dist > 3.2 && nowMs - lastWakeStamp >= 110) {
+lastWakeStamp = nowMs;
+const gentleAlpha = Math.min(0.11, 0.055 + dist * 0.00022);
+spawnSwell(pointerSmooth.x, pointerSmooth.y, {
+minR: 22,
+maxR: 145,
+duration: 3900,
+peakAlpha: gentleAlpha,
+bandRatio: 0.46,
+});
+}
+}
+}
+if (ribbonPoints.length >= 3) {
 ctx.save();
 ctx.lineCap = 'round';
-for (let i = 0; i < 4; i += 1) {
-const baseY = ((height * (i + 0.5)) / 4 + phase * dir * 24) % height;
-const wrappedY = baseY < 0 ? baseY + height : baseY;
+ctx.lineJoin = 'round';
+for (let i = 1; i < ribbonPoints.length - 1; i += 1) {
+const prev = ribbonPoints[i - 1];
+const curr = ribbonPoints[i];
+const next = ribbonPoints[i + 1];
+const life = Math.max(0, 1 - curr.age / 1550);
+const smoothLife = life * life * (3 - 2 * life);
+if (smoothLife < 0.02) continue;
+const mx0 = (prev.x + curr.x) * 0.5;
+const my0 = (prev.y + curr.y) * 0.5;
+const mx1 = (curr.x + next.x) * 0.5;
+const my1 = (curr.y + next.y) * 0.5;
 ctx.beginPath();
-for (let x = 0; x <= width; x += 36) {
-const waveY =
-wrappedY +
-Math.sin(x * 0.008 + phase * 1.7 + i * 1.4) * (8 + intensity * 14);
-if (x === 0) ctx.moveTo(x, waveY);
-else ctx.lineTo(x, waveY);
-}
-ctx.strokeStyle = `rgba(38, 152, 196, ${(0.045 + intensity * 0.085).toFixed(3)})`;
-ctx.lineWidth = 1.4 + intensity * 1.4;
+ctx.moveTo(mx0, my0);
+ctx.quadraticCurveTo(curr.x, curr.y, mx1, my1);
+ctx.strokeStyle = `rgba(74, 146, 182, ${(smoothLife * 0.065).toFixed(4)})`;
+ctx.lineWidth = 6 + (1 - smoothLife) * 26;
 ctx.stroke();
-}
-for (const drop of streamParticles) {
-drop.y += dir * (1.2 + absFlow * 0.42);
-drop.x += Math.sin(phase + drop.sway) * 0.45 + drop.drift;
-if (drop.y < -drop.len) drop.y = height + drop.len;
-if (drop.y > height + drop.len) drop.y = -drop.len;
-if (drop.x < 0) drop.x += width;
-if (drop.x > width) drop.x -= width;
-const tailY = drop.y - dir * drop.len * (0.45 + intensity * 0.95);
-const grad = ctx.createLinearGradient(drop.x, tailY, drop.x, drop.y);
-grad.addColorStop(0, 'rgba(56, 168, 208, 0)');
-grad.addColorStop(
-1,
-`rgba(34, 146, 194, ${(drop.alpha * intensity * 1.35).toFixed(3)})`,
-);
 ctx.beginPath();
-ctx.moveTo(drop.x, tailY);
-ctx.quadraticCurveTo(
-drop.x + Math.sin(phase * 1.5 + drop.sway) * 6,
-(tailY + drop.y) * 0.5,
-drop.x,
-drop.y,
-);
-ctx.strokeStyle = grad;
-ctx.lineWidth = 1.35;
+ctx.moveTo(mx0, my0);
+ctx.quadraticCurveTo(curr.x, curr.y, mx1, my1);
+ctx.strokeStyle = `rgba(255, 255, 255, ${(smoothLife * 0.14).toFixed(4)})`;
+ctx.lineWidth = 2 + (1 - smoothLife) * 8;
 ctx.stroke();
 }
 ctx.restore();
 }
-function renderPointerWake() {
-if (trailNodes.length === 0) return;
-ctx.save();
-for (let i = trailNodes.length - 1; i >= 0; i -= 1) {
-const node = trailNodes[i];
-node.radius += 0.85;
-node.life -= 0.026;
-if (node.life <= 0) {
-trailNodes.splice(i, 1);
+}
+function drawSoftSwells(dtMs) {
+for (let i = swells.length - 1; i >= 0; i -= 1) {
+const s = swells[i];
+if (s.delay > 0) {
+s.delay -= dtMs;
 continue;
 }
-ctx.beginPath();
-ctx.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
-ctx.strokeStyle = `rgba(42, 152, 198, ${(node.life * 0.16).toFixed(3)})`;
-ctx.lineWidth = 1.1;
-ctx.stroke();
-}
-ctx.restore();
-}
-function renderClickRipples() {
-if (clickRipples.length === 0) return;
-ctx.save();
-for (let i = clickRipples.length - 1; i >= 0; i -= 1) {
-const wave = clickRipples[i];
-wave.age += 1;
-wave.radius += wave.speed;
-wave.speed *= 0.992;
-const progress = wave.radius / wave.maxRadius;
-if (progress >= 1) {
-clickRipples.splice(i, 1);
+s.elapsed += dtMs;
+const t = s.elapsed / s.duration;
+if (t >= 1) {
+swells.splice(i, 1);
 continue;
 }
-const fade = Math.pow(1 - progress, 1.65);
-for (let ring = 0; ring < 3; ring += 1) {
-const r = wave.radius - ring * 16;
-if (r <= 2) continue;
-const ringAlpha = fade * (0.34 - ring * 0.095);
+const eased = 1 - Math.pow(1 - t, 2.65);
+const radius = s.minR + (s.maxR - s.minR) * eased;
+const env = computeSwellEnvelope(t);
+const alpha = s.peakAlpha * env;
+if (alpha < 0.002) continue;
+const halfBand = Math.max(30, radius * s.bandRatio);
+const innerR = Math.max(0, radius - halfBand);
+const outerR = radius + halfBand * 0.82;
+const grad = ctx.createRadialGradient(
+s.x,
+s.y,
+innerR,
+s.x,
+s.y,
+outerR,
+);
+grad.addColorStop(0, 'rgba(68, 138, 174, 0)');
+grad.addColorStop(0.36, `rgba(68, 138, 174, ${(alpha * 0.58).toFixed(4)})`);
+grad.addColorStop(0.56, `rgba(255, 255, 255, ${(alpha * 1.15).toFixed(4)})`);
+grad.addColorStop(0.78, `rgba(98, 166, 198, ${(alpha * 0.42).toFixed(4)})`);
+grad.addColorStop(1, 'rgba(98, 166, 198, 0)');
+ctx.fillStyle = grad;
 ctx.beginPath();
-ctx.arc(wave.x, wave.y, r, 0, Math.PI * 2);
-ctx.strokeStyle = `rgba(28, 138, 190, ${ringAlpha.toFixed(3)})`;
-ctx.lineWidth = Math.max(0.8, (2.4 - ring * 0.55) * fade + 0.4);
-ctx.stroke();
-ctx.beginPath();
-ctx.arc(wave.x, wave.y, Math.max(1, r - 2.2), 0, Math.PI * 2);
-ctx.strokeStyle = `rgba(255, 255, 255, ${(ringAlpha * 0.85).toFixed(3)})`;
-ctx.lineWidth = 1;
-ctx.stroke();
+ctx.arc(s.x, s.y, outerR, 0, Math.PI * 2);
+ctx.fill();
 }
+}
+function drawGentleScrollCurrent(dtMs) {
+const flowState = smoothViscousFlow(flowCurrent, flowTarget, 0.04, 0.962);
+flowCurrent = flowState.current;
+flowTarget = flowState.target;
+const strength = Math.min(1, Math.abs(flowCurrent) / 8.5);
+if (strength < 0.008) return;
+const dtSec = dtMs * 0.001;
+flowPhase += dtSec * (0.7 + strength * 0.65);
+flowOffset -= flowCurrent * dtSec * 24;
+for (const s of swells) s.y -= flowCurrent * dtSec * 15;
+for (const pt of ribbonPoints) pt.y -= flowCurrent * dtSec * 15;
+ctx.save();
+const horizonCount = 4;
+for (let i = 0; i < horizonCount; i += 1) {
+const span = height + 240;
+const rawY = ((height * (i + 0.45)) / horizonCount + flowOffset * (0.68 + i * 0.16)) % span;
+const centerY = (rawY < 0 ? rawY + span : rawY) - 120;
+const bandHalf = 64 + i * 16;
+const alpha = (0.042 + strength * 0.068) * (1 - i * 0.15);
+const grad = ctx.createLinearGradient(0, centerY - bandHalf, 0, centerY + bandHalf);
+grad.addColorStop(0, 'rgba(72, 144, 180, 0)');
+grad.addColorStop(0.44, `rgba(72, 144, 180, ${(alpha * 0.65).toFixed(4)})`);
+grad.addColorStop(0.58, `rgba(255, 255, 255, ${(alpha * 1.15).toFixed(4)})`);
+grad.addColorStop(1, 'rgba(92, 162, 196, 0)');
+ctx.beginPath();
+const stepX = 44;
+for (let x = 0; x <= width + stepX; x += stepX) {
+const wave =
+Math.sin(x * 0.0038 + flowPhase + i * 1.7) * (14 + strength * 18) +
+Math.cos(x * 0.0019 - flowPhase * 0.65 + i) * 9;
+const py = centerY + wave - bandHalf;
+if (x === 0) ctx.moveTo(x, py);
+else ctx.lineTo(x, py);
+}
+for (let x = width + stepX; x >= 0; x -= stepX) {
+const wave =
+Math.sin(x * 0.0038 + flowPhase + i * 1.7) * (14 + strength * 18) +
+Math.cos(x * 0.0019 - flowPhase * 0.65 + i) * 9;
+ctx.lineTo(x, centerY + wave + bandHalf);
+}
+ctx.closePath();
+ctx.fillStyle = grad;
+ctx.fill();
+}
+for (const mote of waterMotes) {
+mote.y -= flowCurrent * dtSec * 28;
+mote.x += Math.sin(flowPhase + mote.seed) * 0.35;
+if (mote.y < -mote.r * 2) mote.y = height + mote.r * 2;
+if (mote.y > height + mote.r * 2) mote.y = -mote.r * 2;
+const mAlpha = mote.alpha * strength;
+const mg = ctx.createRadialGradient(mote.x, mote.y, 0, mote.x, mote.y, mote.r);
+mg.addColorStop(0, `rgba(255, 255, 255, ${(mAlpha * 1.4).toFixed(4)})`);
+mg.addColorStop(0.5, `rgba(88, 158, 192, ${(mAlpha * 0.65).toFixed(4)})`);
+mg.addColorStop(1, 'rgba(88, 158, 192, 0)');
+ctx.fillStyle = mg;
+ctx.beginPath();
+ctx.arc(mote.x, mote.y, mote.r, 0, Math.PI * 2);
+ctx.fill();
 }
 ctx.restore();
 }
-function renderFrame() {
+function stepWater(nowMs) {
 rafId = 0;
-phase += 0.035;
+const dtMs = lastFrameMs ? Math.min(40, Math.max(8, nowMs - lastFrameMs)) : 16.67;
+lastFrameMs = nowMs;
 ctx.clearRect(0, 0, width, height);
-if (Math.abs(scrollCarry) >= cellSize) {
-const shiftCells = Math.trunc(scrollCarry / cellSize);
-scrollCarry -= shiftCells * cellSize;
-advectWaveGrid(gridA, scratch, cols, rows, shiftCells);
-advectWaveGrid(gridB, scratch, cols, rows, shiftCells);
-}
-const energy = stepWaveGrid(gridA, gridB, cols, rows, 0.968);
-const swap = gridA;
-gridA = gridB;
-gridB = swap;
-renderHeightfieldCaustics();
-renderScrollStreamlines();
-renderPointerWake();
-renderClickRipples();
-scrollFlow *= 0.91;
-if (Math.abs(scrollFlow) < 0.05) scrollFlow = 0;
+drawGentleScrollCurrent(dtMs);
+updateAndDrawPointerRibbon(nowMs, dtMs);
+drawSoftSwells(dtMs);
+const pointerLag = pointerGoal && pointerSmooth
+? Math.hypot(pointerGoal.x - pointerSmooth.x, pointerGoal.y - pointerSmooth.y)
+: 0;
 if (
-energy > 3.5 ||
-clickRipples.length > 0 ||
-trailNodes.length > 0 ||
-Math.abs(scrollFlow) >= 0.18
+swells.length > 0 ||
+ribbonPoints.length > 0 ||
+Math.abs(flowCurrent) >= 0.008 ||
+Math.abs(flowTarget) >= 0.008 ||
+pointerLag > 2.5
 ) {
-scheduleFrame();
+rafId = global.requestAnimationFrame(stepWater);
 }
 }
-rebuildBuffers();
+resizeCanvas();
 global.addEventListener('resize', () => {
-rebuildBuffers();
-scheduleFrame();
+resizeCanvas();
+wakeLoop();
 }, { passive: true });
+const clickableSelector = 'a[href], button:not(:disabled), .publication-figure, .publication';
+let lastHoveredClickable = null;
+let lastHoverRippleMs = 0;
 global.addEventListener('pointermove', (event) => {
-const x = event.clientX;
-const y = event.clientY;
-if (lastPointer) {
-const dx = x - lastPointer.x;
-const dy = y - lastPointer.y;
-const dist = Math.hypot(dx, dy);
-const steps = Math.min(8, Math.max(1, Math.ceil(dist / 14)));
-const strength = Math.min(34, 10 + dist * 0.42);
-for (let s = 1; s <= steps; s += 1) {
-const ix = lastPointer.x + (dx * s) / steps;
-const iy = lastPointer.y + (dy * s) / steps;
-injectWaveDrop(
-gridA,
-cols,
-rows,
-ix / cellSize,
-iy / cellSize,
-2.4,
-strength / steps + 6,
-);
+pointerGoal = { x: event.clientX, y: event.clientY };
+if (!pointerSmooth) {
+pointerSmooth = { x: event.clientX, y: event.clientY };
 }
-if (dist > 4 && trailNodes.length < 28) {
-trailNodes.push({ x, y, radius: 5, life: 1 });
+const sheenCard = event.target && typeof event.target.closest === 'function'
+? event.target.closest('.ledger-cell, .publication')
+: null;
+if (sheenCard && typeof sheenCard.getBoundingClientRect === 'function') {
+const rect = sheenCard.getBoundingClientRect();
+sheenCard.style.setProperty('--mx', `${(event.clientX - rect.left).toFixed(1)}px`);
+sheenCard.style.setProperty('--my', `${(event.clientY - rect.top).toFixed(1)}px`);
 }
-} else {
-injectWaveDrop(gridA, cols, rows, x / cellSize, y / cellSize, 2.5, 16);
+const clickable = event.target && typeof event.target.closest === 'function'
+? event.target.closest(clickableSelector)
+: null;
+if (clickable !== lastHoveredClickable) {
+lastHoveredClickable = clickable;
+const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
+if (clickable && now - lastHoverRippleMs >= 160) {
+lastHoverRippleMs = now;
+spawnSwell(event.clientX, event.clientY, {
+minR: 12,
+maxR: 128,
+duration: 3400,
+delay: 0,
+peakAlpha: 0.095,
+bandRatio: 0.44,
+});
 }
-lastPointer = { x, y };
-scheduleFrame();
+}
+wakeLoop();
 }, { passive: true });
 global.addEventListener('pointerdown', (event) => {
 const x = event.clientX;
 const y = event.clientY;
-injectWaveDrop(gridA, cols, rows, x / cellSize, y / cellSize, 5.2, 78);
-if (clickRipples.length >= 8) clickRipples.shift();
-clickRipples.push({
-x,
-y,
-radius: 6,
-maxRadius: Math.min(340, Math.max(190, Math.hypot(width, height) * 0.22)),
-speed: 4.1,
-age: 0,
+spawnSwell(x, y, {
+minR: 18,
+maxR: 235,
+duration: 4300,
+delay: 0,
+peakAlpha: 0.145,
+bandRatio: 0.34,
 });
-scheduleFrame();
+spawnSwell(x, y, {
+minR: 14,
+maxR: 175,
+duration: 4500,
+delay: 280,
+peakAlpha: 0.105,
+bandRatio: 0.38,
+});
+spawnSwell(x, y, {
+minR: 10,
+maxR: 118,
+duration: 4600,
+delay: 560,
+peakAlpha: 0.075,
+bandRatio: 0.44,
+});
+wakeLoop();
 }, { passive: true });
 global.addEventListener('scroll', () => {
 const currentY = global.scrollY || 0;
-const delta = currentY - lastScrollY;
+const rawDelta = currentY - lastScrollY;
 lastScrollY = currentY;
-if (delta === 0) return;
-const clampedDelta = Math.max(-64, Math.min(64, delta));
-scrollFlow = scrollFlow * 0.55 + clampedDelta * 0.65;
-scrollCarry += clampedDelta * 0.45;
-const crestY = clampedDelta > 0 ? rows - 4 : 3;
-const crestX = 3 + Math.floor(Math.random() * Math.max(2, cols - 6));
-injectWaveDrop(
-gridA,
-cols,
-rows,
-crestX,
-crestY,
-3.4,
-Math.min(42, 12 + Math.abs(clampedDelta) * 0.55),
-);
-scheduleFrame();
+if (rawDelta === 0) return;
+const softInput = Math.max(-22, Math.min(22, rawDelta * 0.22));
+flowTarget = Math.max(-11, Math.min(11, flowTarget * 0.78 + softInput * 0.36));
+wakeLoop();
 }, { passive: true });
 document.addEventListener('visibilitychange', () => {
 if (document.hidden && rafId) {
 global.cancelAnimationFrame(rafId);
 rafId = 0;
-} else if (!document.hidden) {
-scheduleFrame();
+} else if (!document.hidden && (swells.length > 0 || Math.abs(flowCurrent) >= 0.008)) {
+wakeLoop();
 }
 });
 }
@@ -752,24 +818,28 @@ storage = global.localStorage;
 } catch {
 }
 document.documentElement.classList.add('js');
-setUpLanguage(document, storage);
+const navController = setUpNavigationAndProgress(document);
+setUpLanguage(document, storage, navController?.updateNavigationState);
 if (hasValidPublicationData(global.PUBLICATIONS)) {
-setUpFilters(document, global.PUBLICATIONS);
+setUpFilters(
+document,
+global.PUBLICATIONS,
+navController?.updateNavigationState,
+navController?.pinSection,
+);
 }
-setUpActiveNavigation(document);
-setUpCardCaustics(document);
+setUpFigureLightbox(document);
 setUpWaterEffects(document);
 }
 const api = Object.freeze({
-advectWaveGrid,
+computeSwellEnvelope,
 filterPublications,
 formatPublicationCount,
 getStoredLanguage,
 getTranslation,
-injectWaveDrop,
 normalizeLanguage,
+smoothViscousFlow,
 sortPublications,
-stepWaveGrid,
 storeLanguage,
 });
 global.SiteApp = api;
